@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
 import { useGetSingleServicesQuery } from "../../../redux/features/services/serviceApi";
-import image from "../../../assets/photo.png";
+// import image from "../../../assets/photo.png";
 
 import TabTitle from "../../../utilits/TabTitle";
-// import { baseUrl } from "../../../redux/api/baseApi";
+import { baseUrl } from "../../../redux/api/baseApi";
 import ServiceContact from "../ServiceContact/ServiceContact";
 import { MdLocalPhone } from "react-icons/md";
 import { useEffect } from "react";
@@ -35,8 +35,8 @@ const ServiceDetails = () => {
             <div className="h-[300px] border border-[#F5FDF8] p-2 rounded">
               <img
                 className="h-full w-full object-contain rounded"
-                // src={baseUrl + service?.data?.image}
-                src={image}
+                src={baseUrl + service?.data?.image}
+                // src={image}
                 alt={service?.data?.title || "Service Image"}
               />
             </div>

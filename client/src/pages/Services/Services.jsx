@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-// import { baseUrl } from "../../redux/api/baseApi";
-import photo from "../../assets/photo.png";
+import { baseUrl } from "../../redux/api/baseApi";
+// import photo from "../../assets/photo.png";
 import { useGetServicesByPaginationQuery } from "../../redux/features/services/serviceApi";
 import PagesHead from "../../utilits/PagesHead";
 import TabTitle from "../../utilits/TabTitle";
@@ -82,8 +82,8 @@ const Services = () => {
                         <div className="lg:h-[220px] md:h-[300px] w-full rounded overflow-hidden relative">
                           <img
                             className="rounded h-full w-full object-cover group-hover:scale-105 duration-300 border border-[#262626]/10"
-                            // src={baseUrl + service.image}
-                            src={photo}
+                            src={baseUrl + service.image}
+                            // src={photo}
                             alt=""
                           />
                           <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-[#244436] rounded origin-right transform scale-x-0 group-hover:scale-x-100 group-hover:origin-left transition-transform duration-300 ease-in-out"></div>
