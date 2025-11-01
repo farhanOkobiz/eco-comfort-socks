@@ -16,75 +16,88 @@ export const GalleryPage = () => {
   }, []);
 
   const [showFullDescription, setShowFullDescription] = useState(false);
-  const [showFullDatails, setShowFullDatails] = useState(false);
+  // const [showFullDatails, setShowFullDatails] = useState(false);
   return (
     <div>
       <TabTitle title={"Gallery"} />
       <PagesHead title="Our Gallery" subTitle="Our Gallery" />
       <div className="container">
         {galleries?.data?.map((gallery) => {
-          const description = gallery?.description || "gallery description";
+          const description = gallery?.description || "";
           const truncatedDescription = description.slice(0, 200);
-          const detail = gallery?.detail || "gallery description";
-          const truncatedDetail = detail.slice(0, 200);
+          // const detail = gallery?.detail;
+          // const truncatedDetail = detail.slice(0, 200);
+
+          const hasDescription =
+            gallery.description && gallery.description.trim() !== "";
+
           return (
             <div key={gallery._id}>
-              <div className="grid lg:grid-cols-2 gap-8">
-                <div>
-                  <h2 className="text-lg font-semibold text-[#244436]">
-                    {gallery.title}
-                  </h2>
-                  {/* <p className="mt-4 leading-relaxed text-[#262626]/80">
-                    {gallery.description}
-                  </p> */}
-                  <div className="cursor-pointer group">
-                    <p className="mt-4 leading-relaxed text-[#262626]/80">
-                      {showFullDescription ? description : truncatedDescription}
-                    </p>
-                    {description.length > 200 && (
-                      <button
-                        onClick={() =>
-                          setShowFullDescription(!showFullDescription)
-                        }
-                        className="text-[#244436]  group-hover:opacity-100 duration-300"
-                      >
-                        {showFullDescription ? (
-                          <div className="flex items-center gap-1">
-                            <BsBoxArrowInDownRight /> less
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-1">
-                            <BsBoxArrowInDownRight /> more
-                          </div>
-                        )}
-                      </button>
+              {hasDescription && (
+                <div className="grid lg:grid-cols-2 gap-8">
+                  <div>
+                    {gallery.title?.trim() && (
+                      <h2 className="text-lg font-semibold text-[#244436]">
+                        {gallery.title}
+                      </h2>
                     )}
+
+                    {gallery.description &&
+                      gallery.description.trim() !== "" && (
+                        <div className="cursor-pointer group">
+                          <p className="mt-4 leading-relaxed text-[#262626]/80">
+                            {showFullDescription
+                              ? description
+                              : truncatedDescription}
+                          </p>
+
+                          {description.length > 200 && (
+                            <button
+                              onClick={() =>
+                                setShowFullDescription(!showFullDescription)
+                              }
+                              className="text-[#244436] group-hover:opacity-100 duration-300"
+                            >
+                              {showFullDescription ? (
+                                <div className="flex items-center gap-1">
+                                  <BsBoxArrowInDownRight /> less
+                                </div>
+                              ) : (
+                                <div className="flex items-center gap-1">
+                                  <BsBoxArrowInDownRight /> more
+                                </div>
+                              )}
+                            </button>
+                          )}
+                        </div>
+                      )}
                   </div>
+
+                  {/* <div>
+                    <div className="cursor-pointer group">
+                      <p className="mt-4 leading-relaxed text-[#262626]/80">
+                        {showFullDatails ? detail : truncatedDetail}
+                      </p>
+                      {description.length > 200 && (
+                        <button
+                          onClick={() => setShowFullDatails(!showFullDatails)}
+                          className="text-[#244436] group-hover:opacity-100 duration-300"
+                        >
+                          {showFullDatails ? (
+                            <div className="flex items-center gap-1">
+                              <BsBoxArrowInDownRight /> less
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-1">
+                              <BsBoxArrowInDownRight /> more
+                            </div>
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </div> */}
                 </div>
-                <div>
-                  <div className="cursor-pointer group">
-                    <p className="mt-4 leading-relaxed text-[#262626]/80">
-                      {showFullDatails ? detail : truncatedDetail}
-                    </p>
-                    {description.length > 200 && (
-                      <button
-                        onClick={() => setShowFullDatails(!showFullDatails)}
-                        className="text-[#244436]  group-hover:opacity-100 duration-300"
-                      >
-                        {showFullDatails ? (
-                          <div className="flex items-center gap-1">
-                            <BsBoxArrowInDownRight /> less
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-1">
-                            <BsBoxArrowInDownRight /> more
-                          </div>
-                        )}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           );
         })}

@@ -60,7 +60,7 @@ const Gallery = () => {
       const formData = new FormData();
 
       formData.append("title", values.title || "");
-      formData.append("detail", values.detail || "");
+      // formData.append("detail", values.detail || "");
       formData.append("description", values.description || "");
       formData.append("isActive", values.isActive);
 
@@ -157,12 +157,6 @@ const Gallery = () => {
       render: (text) => <span>{truncateText(text, 50)}</span>,
     },
     {
-      title: "Details",
-      dataIndex: "detail",
-      key: "detail",
-      render: (text) => <span>{truncateText(text, 50)}</span>,
-    },
-    {
       title: "Events",
       dataIndex: "event",
       key: "event",
@@ -254,9 +248,9 @@ const Gallery = () => {
           <Form.Item name="title" label="Title" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
-          <Form.Item name="detail" label="Details">
+          {/* <Form.Item name="detail" label="Details">
             <Input />
-          </Form.Item>
+          </Form.Item> */}
           <Form.Item name="description" label="Description">
             <Input />
           </Form.Item>

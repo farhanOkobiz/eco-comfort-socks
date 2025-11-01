@@ -8,6 +8,8 @@ import "./Contact.css";
 import logo from "../../assets/logo/eco_comfort.png";
 
 import { FaPhone } from "react-icons/fa6";
+import { MdAddLocationAlt } from "react-icons/md";
+import { MdEmail } from "react-icons/md";
 import { FaInfo } from "react-icons/fa6";
 import { BiSupport } from "react-icons/bi";
 import { useForm } from "react-hook-form";
@@ -67,51 +69,40 @@ export const Contact = () => {
             <div className="border-b-4 border-[#244436] w-[30px] mt-1"></div>
           </div>
           <div className="mt-8 z-10 relative">
-            <p>Numbers:</p>
+            <p>
+              <span className="font-semibold">Numbers:</span> +8801711335511 /
+              +8801767491991
+            </p>
             <div className="flex items-center gap-2 mt-2">
               <p className="w-[22px] h-[22px] bg-[#244436] flex items-center justify-center text-[#fff] text-[12px] rounded">
                 <FaPhone />
               </p>
               <p className="text-[#262626]/60 group-hover:text-[#262626]">
-                General Inquiries: 
+                General Inquiries: +8801711335511
               </p>
             </div>
           </div>
 
-          <div className="mt-8 z-10 relative">
-            <p>Email:</p>
+          <div className="flex items-center  gap-2 space-y-2 mt-2">
             <div className="flex items-center gap-2 mt-2">
               <p className="w-[22px] h-[22px] bg-[#244436] flex items-center justify-center text-[#fff] text-[12px] rounded">
-                <FaInfo />
+                <MdEmail />
               </p>
-              <p className="text-[#262626]/60 group-hover:text-[#262626]">
-                {/* info@ideatreebd.com */}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 mt-2">
-              <p className="w-[22px] h-[22px] bg-[#244436] flex items-center justify-center text-[#fff] text-[12px] rounded">
-                <BiSupport />
-              </p>
-              <p className="text-[#262626]/60 group-hover:text-[#262626]">
-                {/* support@ideatreebd.com */}
-              </p>
+              <p className=""><span className="font-semibold">Email:</span> info@iconicfashion-bd.com</p>
             </div>
           </div>
 
-          <div className="mt-8 z-10 relative">
-            <p>Business Hours:</p>
-            {/* <div className="flex items-center gap-2 mt-2">
-              <p className="text-[#262626]/60 group-hover:text-[#262626]">
-                Saturday — Thursday 9am – 5pm
+          <div className="flex items-center gap-2 mt-2">
+            <div className="min-w-[22px] h-[22px] bg-[#244436] flex items-center justify-center text-white text-[14px] rounded">
+              <MdAddLocationAlt />
+            </div>
+            <div>
+              <p className="text-sm leading-5">
+                <span className="font-semibold">Address:</span> shop no
+                07.18.18A, Shah Ali Shopping Complex 2nd Building, 1st Floor,
+                Mirpur-1, Dhaka-1216
               </p>
             </div>
-
-            <div className="flex items-center gap-2 mt-2">
-              <p className="text-[#262626]/60 group-hover:text-[#262626]">
-                Friday — Closed
-              </p>
-            </div> */}
           </div>
 
           <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent to-[#244436] rounded transform scale-x-100 transition-transform duration-300 ease-in-out"></div>
